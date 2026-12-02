@@ -1,0 +1,155 @@
+/* ==========================================================
+   COFFIT SPORTY: brand overrides for the template
+   Load AFTER styles.css. Change colours here, not in styles.css.
+   Palette taken from the Group 12 pitch deck.
+   ========================================================== */
+
+:root {
+    --coffit-espresso: #3f2a28;   /* dark panels, footer */
+    --coffit-roast:    #6b3a24;   /* main brand brown, headings, buttons */
+    --coffit-mocha:    #a67b5b;   /* accents */
+    --coffit-latte:    #dfc6a0;   /* beige background used across the deck */
+    --coffit-cream:    #fdf3e3;   /* light panels */
+
+    /* variables the template already uses */
+    --primary:  var(--coffit-roast);
+    --dark:     var(--coffit-espresso);
+    --bg-light: var(--coffit-cream);
+}
+
+body { background: #fffaf2; }
+
+/* ---------- Typography ---------- */
+.hero-title,
+.section-title {
+    font-family: 'Rubik Dirt', 'Anton', Impact, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}
+.hero-title span { color: var(--coffit-roast); }
+
+/* ---------- Logo ---------- */
+.logo-img        { height: 44px; width: auto; display: block; }
+.footer-logo-img { height: 52px; width: auto; display: block; }
+
+/* ---------- Top bar, buttons, badges ---------- */
+.promo-bar { background: var(--coffit-espresso); color: #f3e6d0; }
+.promo-bar span { color: var(--coffit-latte); font-weight: 700; }
+
+.btn-primary,
+.btn-glow {
+    background: var(--coffit-roast);
+    border-color: var(--coffit-roast);
+    color: #fff;
+}
+.btn-primary:hover,
+.btn-glow:hover { background: var(--coffit-espresso); border-color: var(--coffit-espresso); }
+.btn-outline { color: var(--coffit-roast); border-color: var(--coffit-roast); }
+.btn-outline:hover { background: var(--coffit-roast); color: #fff; }
+
+.badge-new  { background: var(--coffit-roast); color: #fff; }
+.badge-hot  { background: #b5532a; color: #fff; }
+.badge-sale { background: var(--coffit-mocha); color: #fff; }
+.price-current { color: var(--coffit-roast); }
+
+.nav-link.active,
+.nav-link:hover { color: var(--coffit-roast); }
+.section-label  { color: var(--coffit-mocha); }
+
+/* ---------- Hero ---------- */
+.hero-section { background: linear-gradient(120deg, var(--coffit-latte) 0%, #f3e6d0 55%, var(--coffit-cream) 100%); }
+.hero-tag     { color: var(--coffit-roast); }
+.hero-img-coffit img {
+    width: 100%;
+    height: auto;
+    max-height: 560px;
+    object-fit: contain;
+    background: transparent;
+}
+.hero-float-badge { background: var(--coffit-espresso); color: #fff; }
+
+/* ---------- Trust bar ---------- */
+.trust-icon { color: var(--coffit-roast); }
+
+/* ---------- Cutout images (transparent PNG shirts) ---------- */
+.product-img-cutout { background: var(--coffit-latte); }
+.product-img-cutout img {
+    object-fit: contain;
+    padding: 18px;
+}
+/* The three tees share one photo, so tint them until real product shots exist */
+.tone-original { filter: none; }
+.tone-deep     { filter: brightness(0.72) saturate(1.05); }
+.tone-roasted  { filter: brightness(0.9) sepia(0.35) saturate(1.2) hue-rotate(-8deg); }
+
+.promo-card-cutout { background: var(--coffit-latte); }
+.promo-card-cutout img { object-fit: contain; padding: 24px 24px 90px; }
+
+.product-meta {
+    font-size: 12px;
+    color: #8a6a55;
+    margin-top: 6px;
+    letter-spacing: 0.02em;
+}
+
+/* ---------- Process / pre-order steps (new component) ---------- */
+.coffit-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+.coffit-steps-3 { grid-template-columns: repeat(3, 1fr); }
+.coffit-step {
+    background: var(--coffit-cream);
+    border: 1px solid #ead9bd;
+    border-radius: 16px;
+    padding: 28px 24px;
+}
+.coffit-step-num {
+    display: block;
+    font-family: 'Rubik Dirt', 'Anton', Impact, sans-serif;
+    font-size: 40px;
+    line-height: 1;
+    color: var(--coffit-roast);
+    margin-bottom: 14px;
+}
+.coffit-step h4 { font-size: 18px; margin: 0 0 8px; color: var(--coffit-espresso); }
+.coffit-step p  { font-size: 15px; line-height: 1.6; margin: 0; color: #6f5546; }
+
+/* ---------- "Why Coffit" cards (reuse testimonial slider) ---------- */
+.testi-rating {
+    color: var(--coffit-roast);
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    font-size: 13px;
+}
+
+/* ---------- Pre-order banner ---------- */
+.coupon-banner {
+    background: linear-gradient(135deg, var(--coffit-espresso), var(--coffit-roast));
+    color: #fff;
+}
+.coupon-banner .btn-glow {
+    background: var(--coffit-latte);
+    color: var(--coffit-espresso);
+    border-color: var(--coffit-latte);
+}
+
+/* ---------- Marquee ---------- */
+.marquee-strip { background: var(--coffit-latte); color: var(--coffit-espresso); }
+.marquee-dot   { background: var(--coffit-roast); }
+
+/* ---------- Footer ---------- */
+footer { background: var(--coffit-espresso); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991px) {
+    .coffit-steps,
+    .coffit-steps-3 { grid-template-columns: repeat(2, 1fr); }
+    .story-grid { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 575px) {
+    .coffit-steps,
+    .coffit-steps-3 { grid-template-columns: 1fr; }
+    .logo-img { height: 38px; }
+}
